@@ -105,7 +105,7 @@ cd ui && npm install && npm run dev
 
 и открыть http://localhost:5173. Правки видны сразу. `?demo` в адресе — панель потока, `#calm` — как при «меньше движения» в системе, `#slow` — плата отвечает на команды через 3 с, `#fail` — отказывает (проверить, как пульт возвращает нажатое), `#loading` — данные приходят через 3 с (проверить заглушки). Страницу после смены `#` перезагрузите. Ответы платы подменяет `src/mocks/board.ts`; на плату ничего не уходит, и в прошивку папка `mocks` не попадает.
 
-Перед коммитом — `npm run check`: типы, ESLint, Prettier и тесты (Vitest). `npm run build:demo` собирает в `dist-demo` демо с придуманной тренировкой для GitHub Pages.
+Перед коммитом — `npm run check`: типы, ESLint, Prettier и тесты (Vitest). Демо публикуется само при пуше в `main` (`.github/workflows/demo.yml`): https://spell28.github.io/diy-smart-fan/. `npm run build:demo` собирает в `dist-demo` демо с придуманной тренировкой для GitHub Pages.
 
 Цвета, шрифты, размеры и правила пульта — в [DESIGN.md](../DESIGN.md); новые экраны делайте по нему.
 
