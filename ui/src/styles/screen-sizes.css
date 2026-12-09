@@ -1,0 +1,334 @@
+/* ---------- Размеры экрана ---------- */
+
+/* Планшет стоя и вытянутые окна: та же колонка, что на телефоне, но крупнее. */
+@media (min-width: 600px) and (min-height: 700px) and (max-aspect-ratio: 5/4) {
+  .topbar__button {
+    width: 48px;
+    height: 48px;
+  }
+
+  /* Вместе с отступами 4 + 4 — 48 px, как кнопки справа */
+  .links__item {
+    width: 44px;
+    height: 40px;
+  }
+
+  .power__value {
+    font-size: clamp(184px, 30vw, 260px);
+  }
+
+  .power__unit {
+    font-size: 26px;
+  }
+
+  .ride__average {
+    font-size: 15px;
+  }
+
+  .metrics {
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .metric__value {
+    font-size: clamp(58px, 10vw, 92px);
+  }
+
+  .metric__label {
+    font-size: 15px;
+  }
+
+  .fan {
+    --control-bg: var(--raise);
+    padding: 24px;
+    border-radius: 28px;
+    background: var(--panel-veil);
+  }
+
+  .fan__rotor {
+    width: 76px;
+    height: 76px;
+  }
+
+  .fan__stage {
+    font-size: 42px;
+  }
+
+  .fan__reason {
+    font-size: 15px;
+  }
+
+  .fan__mode {
+    height: 56px;
+    padding: 0 18px;
+    font-size: 17px;
+  }
+
+  .stages {
+    --stages-height: 170px;
+    gap: 7px;
+  }
+
+  .stages__bar {
+    font-size: 15px;
+  }
+}
+
+/* Телефон боком: две колонки без масштаба, всё помещается на один экран. */
+@media (min-width: 560px) and (max-height: 499px) and (min-aspect-ratio: 5/4) {
+  body {
+    padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px
+      max(16px, env(safe-area-inset-left));
+  }
+
+  .remote {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: 24px;
+    max-width: none;
+    height: calc(100 * var(--vh) - 16px - var(--banner-height));
+    min-height: 0;
+  }
+
+  .topbar {
+    grid-column: 1/-1;
+  }
+
+  .ride {
+    align-self: center;
+    margin: 0;
+  }
+
+  .power {
+    padding-top: 0;
+  }
+
+  .power__value {
+    font-size: clamp(72px, 37vh, 178px);
+  }
+
+  .metrics {
+    margin-top: 12px;
+  }
+
+  .metric__value {
+    font-size: clamp(30px, 11vh, 46px);
+  }
+
+  .fan {
+    align-self: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  .fan__head {
+    margin-bottom: 8px;
+  }
+
+  .fan__rotor {
+    width: 42px;
+    height: 42px;
+  }
+
+  .fan__stage {
+    font-size: 26px;
+  }
+
+  .fan__modes {
+    margin-bottom: 6px;
+  }
+
+  .fan__mode {
+    height: 44px;
+  }
+
+  /* «Авто +1» со значком не влезает: половина экрана, да ещё вырез камеры */
+  .fan__mode-icon {
+    display: none;
+  }
+
+  .stages {
+    --stages-height: clamp(96px, 30vh, 124px);
+  }
+}
+
+/* Самые узкие экраны: ступени в два ряда 4+4, иначе палец накрывает сразу две. */
+@media (max-width: 359px), (max-width: 699px) and (max-height: 499px) and (min-aspect-ratio: 5/4) {
+  .stages {
+    --stages-height: 101px;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: stretch;
+  }
+
+  .stages__gap,
+  .stages__bar::before,
+  .fan__scale {
+    display: none;
+  }
+
+  .stages__bar {
+    align-items: center;
+    height: auto;
+    padding: 0;
+    font-size: 17px;
+  }
+
+  .fan__modes {
+    grid-template-columns: 44px minmax(0, 1fr) 44px minmax(0, 1fr);
+  }
+
+  .fan__mode {
+    padding: 0;
+    font-size: 14px;
+  }
+
+  .fan__mode-icon {
+    display: none;
+  }
+}
+
+/* Узкий телефон боком: «Авто −2, пульс выше порога» — две строки, кнопки сдвигаться не должны */
+@media (max-width: 599px) and (max-height: 499px) and (min-aspect-ratio: 5/4) {
+  .fan__reason {
+    min-height: 2.8em;
+  }
+}
+
+/* Компьютер и телевизор. Две колонки рассчитаны на 1280×720 и масштабируются под экран
+   целиком: --page-scale ставит скрипт. То же условие — в hooks/useScreenFit.ts, WIDE_SCREEN.
+   Браузер увеличили так, что двум колонкам тесно, — скрипт ставит page--narrow, и остаётся
+   одна колонка, а текст растёт. */
+@media (min-width: 900px) and (min-height: 500px) and (min-aspect-ratio: 5/4) {
+  /* Одна колонка, но с тем же масштабом, что был до увеличения браузера */
+  .page--narrow body {
+    zoom: var(--page-scale);
+  }
+
+  :root:not(.page--narrow) body {
+    padding: 20px 32px 24px;
+    zoom: var(--page-scale);
+  }
+
+  :root:not(.page--narrow) .remote {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: clamp(32px, 4vw, 64px);
+    max-width: 1600px;
+    min-height: calc(100 * var(--vh) / var(--page-scale) - 44px - var(--banner-height));
+  }
+
+  :root:not(.page--narrow) .topbar {
+    grid-column: 1/-1;
+  }
+
+  :root:not(.page--narrow) .topbar__button {
+    width: 48px;
+    height: 48px;
+  }
+
+  :root:not(.page--narrow) .links__item {
+    width: 44px;
+    height: 40px;
+  }
+
+  :root:not(.page--narrow) .ride {
+    align-self: center;
+    margin: 0;
+  }
+
+  :root:not(.page--narrow) .offline-banner {
+    margin: 0 0 14px;
+    font-size: 16px;
+  }
+
+  :root:not(.page--narrow) .ride__average {
+    margin-top: 6px;
+    font-size: 16px;
+  }
+
+  :root:not(.page--narrow) .power {
+    padding-top: 0;
+  }
+
+  :root:not(.page--narrow) .power__value {
+    font-size: clamp(150px, 37 * var(--vh) / var(--page-scale), 266px);
+  }
+
+  :root:not(.page--narrow) .power__unit {
+    font-size: 28px;
+  }
+
+  :root:not(.page--narrow) .metrics {
+    gap: 32px;
+    margin-top: clamp(20px, 6 * var(--vh) / var(--page-scale), 48px);
+  }
+
+  :root:not(.page--narrow) .metric__value {
+    font-size: clamp(56px, 12 * var(--vh) / var(--page-scale), 88px);
+  }
+
+  :root:not(.page--narrow) .metric__label {
+    font-size: 16px;
+  }
+
+  :root:not(.page--narrow) .metric__icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  :root:not(.page--narrow) .fan {
+    --control-bg: var(--raise);
+    align-self: center;
+    margin: 0;
+    padding: clamp(20px, 4 * var(--vh) / var(--page-scale), 32px);
+    border-radius: 28px;
+    background: var(--panel-veil);
+  }
+
+  :root:not(.page--narrow) .fan__head {
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+
+  :root:not(.page--narrow) .fan__rotor {
+    width: 84px;
+    height: 84px;
+  }
+
+  :root:not(.page--narrow) .fan__stage {
+    font-size: 46px;
+  }
+
+  :root:not(.page--narrow) .fan__reason {
+    font-size: 16px;
+  }
+
+  :root:not(.page--narrow) .fan__mode {
+    height: 58px;
+    padding: 0 18px;
+    font-size: 17px;
+  }
+
+  :root:not(.page--narrow) .fan__scale {
+    font-size: 14px;
+  }
+
+  :root:not(.page--narrow) .stages {
+    --stages-height: clamp(130px, 26 * var(--vh) / var(--page-scale), 190px);
+    gap: 7px;
+  }
+
+  :root:not(.page--narrow) .stages__bar {
+    border-radius: 11px;
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 760px) and (min-height: 600px) {
+  .metrics {
+    gap: 24px;
+  }
+}

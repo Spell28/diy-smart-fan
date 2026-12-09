@@ -1,0 +1,34 @@
+# Сборка
+.pio/
+# В готовой прошивке пароли лежат открытым текстом
+*.bin
+*.elf
+compile_commands.json
+.cache/
+
+# Пульт на React
+node_modules/
+ui/dist/
+ui/dist-demo/
+
+# Секреты и локальные настройки — у каждого свои
+include/secrets*.h
+!include/secrets.example.h
+platformio.local.ini
+.env
+.claude/
+
+# Инструменты на Python
+.venv/
+__pycache__/
+
+# Записи с реального станка: в них серийный номер и адреса устройств
+tools/ble/dumps/
+
+# Системное
+.DS_Store
+.vscode/
+
+# Служебные файлы инструментов дизайна (кроме описания дизайна)
+.impeccable/*
+!.impeccable/design.json

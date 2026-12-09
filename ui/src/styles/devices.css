@@ -1,0 +1,132 @@
+/* ---------- Устройства ---------- */
+
+.devices,
+.nearby {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Свои */
+.device {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* Имя и две строки состояния: заглушка и данные одной высоты, сколько бы строк ни вышло */
+  min-height: calc(24px + 1.4em + 2 * 1.4 * 12px);
+  margin-bottom: 8px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--raise);
+}
+
+.device__icon {
+  width: 26px;
+  height: 26px;
+}
+
+.device__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.device__name {
+  display: block;
+  overflow-wrap: anywhere; /* длинное имя переносится, а не обрезается: по нему узнают своё устройство */
+}
+
+.device__details {
+  overflow-wrap: anywhere;
+  color: var(--dim);
+  font-size: 12px;
+}
+
+/* «Забыть» дальше от «Переподключить»: промах стоил бы выбора устройства */
+.device__forget {
+  margin-left: 12px;
+}
+
+.device__status {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--off);
+}
+
+.device__status--ok {
+  background: var(--air);
+}
+
+.device__status--warn {
+  background: var(--watt);
+}
+
+/* Найденные рядом */
+.nearby__item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.nearby__item:last-child {
+  border: 0;
+}
+
+.nearby__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.nearby__name {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.nearby__details {
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.nearby__empty {
+  padding: 12px 4px;
+  color: var(--dim);
+  font-size: 14px;
+}
+
+.signal {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.signal__bar {
+  width: 3px;
+  height: 14px;
+  border-radius: 1px;
+  background: var(--stale);
+}
+
+.signal__bar:nth-child(1) {
+  height: 4px;
+}
+
+.signal__bar:nth-child(2) {
+  height: 7px;
+}
+
+.signal__bar:nth-child(3) {
+  height: 10px;
+}
+
+.signal__bar--on {
+  background: var(--text);
+}
+
+/* Строка-заглушка: значок есть, но вид устройства ещё неизвестен */
+.nearby__placeholder-icon {
+  opacity: 0.3;
+}

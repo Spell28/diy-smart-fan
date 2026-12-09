@@ -1,0 +1,41 @@
+/* ВРЕМЕННО: демо-панель потока */
+.demo {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 5;
+  width: min(300px, calc(100vw - 24px));
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(34, 48, 71, 0.92);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-size: 13px;
+}
+
+.demo__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.demo__row {
+  display: grid;
+  grid-template-columns: 70px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--dim);
+}
+
+.demo__range {
+  width: 100%;
+  accent-color: var(--air);
+}
+
+.demo__value {
+  color: var(--text);
+  font: 600 14px var(--num);
+  text-align: right;
+}

@@ -1,0 +1,17 @@
+// Хранилище браузера бывает запрещено — тогда выбор действует до закрытия страницы.
+
+export function readStored(key: string) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+export function writeStored(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Запоминать негде.
+  }
+}

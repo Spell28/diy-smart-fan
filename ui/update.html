@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Обновление прошивки</title>
+    <style>
+      .update {
+        max-width: 560px;
+        margin: auto;
+        padding: 16px;
+        background: #121a26;
+        color: #e8eef6;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      .update__title {
+        font-size: 20px;
+      }
+      .update__note {
+        color: #8796ad;
+        font-size: 14px;
+      }
+      .update__button {
+        width: 100%;
+        margin-top: 12px;
+        padding: 12px;
+        border: 0;
+        border-radius: 12px;
+        background: #6fe3d6;
+        color: #0d2a2a;
+        font: inherit;
+        font-weight: 650;
+      }
+      .update__button:disabled {
+        opacity: 0.4;
+      }
+      .update__progress {
+        width: 100%;
+        height: 10px;
+        margin-top: 14px;
+        accent-color: #6fe3d6;
+      }
+      .update__link {
+        color: #6fe3d6;
+      }
+    </style>
+  </head>
+  <body class="update">
+    <main>
+      <h1 class="update__title">Обновление прошивки</h1>
+      <p class="update__note">
+        Файл <b>firmware.bin</b> из <code>.pio/build/s3/</code> после <code>pio run -e s3</code>.
+        На время обновления вентилятор выключится, потом плата перезапустится сама.
+      </p>
+      <input type="file" id="file" accept=".bin" aria-label="Файл прошивки firmware.bin">
+      <button class="update__button" id="send">Загрузить</button>
+      <progress
+        class="update__progress"
+        id="progress"
+        aria-label="Загрузка прошивки"
+        max="100"
+        value="0"
+        hidden
+      ></progress>
+      <p id="message" role="status"></p>
+      <p><a class="update__link" href="/">К пульту</a></p>
+    </main>
+    <script type="module">
+      const RELOAD_DELAY_MS = 15000; // плата успевает перезапуститься
+
+      const fileInput = document.getElementById('file');
+      const sendButton = document.getElementById('send');
+      const progress = document.getElementById('progress');
+      const message = document.getElementById('message');
+
+      function showFailure(text) {
+        message.textContent = text;
+        sendButton.disabled = false;
+      }
+
+      function showSuccess(text) {
+        message.textContent = text;
+        setTimeout(() => {
+          location.href = '/';
+        }, RELOAD_DELAY_MS);
+      }
+
+      function uploadFirmware(file) {
+        const form = new FormData();
+        form.append('firmware', file);
+
+        const request = new XMLHttpRequest();
+        request.upload.onprogress = ({loaded, total}) => {
+          progress.hidden = false;
+          progress.value = (loaded * 100) / total;
+        };
+        request.onload = () => {
+          const showAnswer = request.status === 200 ? showSuccess : showFailure;
+          showAnswer(request.responseText);
+        };
+        request.onerror = () => showFailure('Ошибка связи');
+        request.open('POST', '/update');
+        request.send(form);
+      }
+
+      sendButton.addEventListener('click', () => {
+        const [file] = fileInput.files;
+        if (!file) return;
+        sendButton.disabled = true; // вторая загрузка поверх первой получила бы отказ
+        message.textContent = '';
+        uploadFirmware(file);
+      });
+    </script>
+  </body>
+</html>

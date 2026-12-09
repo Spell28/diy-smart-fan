@@ -1,0 +1,11 @@
+# Стиль кода: Google с шириной строки 100.
+BasedOnStyle: Google
+ColumnLimit: 100
+IndentWidth: 2
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortCaseLabelsOnASingleLine: true
+AllowShortFunctionsOnASingleLine: All
+DerivePointerAlignment: false
+PointerAlignment: Left
+IncludeBlocks: Regroup
+SortIncludes: true

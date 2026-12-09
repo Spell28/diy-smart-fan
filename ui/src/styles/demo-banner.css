@@ -1,0 +1,17 @@
+/* Плашка над пультом в демо по ссылке (npm run build:demo) */
+.demo-banner {
+  position: relative;
+  z-index: 1; /* над потоком воздуха */
+  min-height: 24px;
+  margin: 0 -8px;
+  color: var(--dim);
+  font-size: min(12px, 3.4vw); /* в одну строку и при ширине 320 */
+  line-height: 18px;
+  text-align: center;
+}
+
+/* Пульт ниже на высоту плашки, чтобы экран остался без прокрутки */
+.demo-banner + .remote,
+.demo-banner + .big-screen {
+  --banner-height: 24px;
+}

@@ -1,0 +1,93 @@
+:root {
+  color-scheme: dark; /* полосы прокрутки, календари и прочее браузерное — тоже тёмные */
+  --vh: 1vh; /* сотая часть видимой высоты */
+  --page-scale: 1; /* масштаб страницы на широком экране, ставит скрипт */
+  --banner-height: 0px; /* плашка демо, см. demo-banner.css */
+  --bg: #121a26;
+  --panel: #1a2433;
+  --raise: #223047;
+  --line: #2c3b52;
+  --text: #e8eef6;
+  --dim: #8f9eb5;
+  --off: #74839c;
+  --stale: #74839c;
+  --air: #6fe3d6;
+  --on-air: #0d2a2a;
+  --watt: #ffb547;
+  --heart: #ff6f7d;
+  --cadence: #ab9cff;
+  --speed: #7cc4ff;
+  --lit-strong: rgba(111, 227, 214, 0.45); /* горящая ступень: мятный ветер снизу… */
+  --lit-soft: rgba(111, 227, 214, 0.22); /* …и сверху */
+  --on-lit: #fff;
+  --log-text: #c4cfdd;
+  --log-time: #76869e;
+  --skeleton-shine: #3a4b66;
+  --panel-veil: rgba(26, 36, 51, 0.72); /* панель поверх живого фона */
+  --backdrop: rgba(6, 11, 20, 0.62); /* затемнение под окном */
+  --shadow-float: 0 8px 24px rgba(6, 11, 20, 0.55); /* только у того, что висит над строками */
+  --focus-on-air: var(--text); /* фокус там, где мятным уже отмечен выбор: ступени, режим */
+  --hover-lift: brightness(1.15); /* под мышью кнопка чуть светлее */
+  --press-lift: brightness(1.3); /* нажатая — ещё светлее */
+  --num: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI Variable Display", system-ui, sans-serif;
+}
+
+/* Через переменную, а не второй строкой с dvh: строку с var() старый браузер (Chrome до 108)
+   не отбрасывает, даже если не знает dvh, и запасная строка не сработала бы. */
+@supports (height: 1dvh) {
+  :root {
+    --vh: 1dvh;
+  }
+}
+
+/* ---------- Основа ---------- */
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  min-height: calc(100 * var(--vh) / var(--page-scale));
+  padding: max(12px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  font:
+    15px/1.4 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  border-radius: 10px;
+  outline: 2px solid var(--air);
+  outline-offset: 2px;
+}
+
+input:focus {
+  border-color: transparent;
+  outline: 2px solid var(--air);
+  outline-offset: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

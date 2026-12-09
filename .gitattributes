@@ -1,0 +1,2 @@
+# Одинаковые переводы строк везде: иначе на Windows ругается npm run check
+* text=auto eol=lf

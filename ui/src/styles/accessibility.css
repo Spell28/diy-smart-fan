@@ -1,0 +1,80 @@
+/* ---------- Доступность ---------- */
+
+/* «Меньше движения» — в системе или галочкой «Анимация фона» (класс ставит MotionProvider).
+   Ничего не едет и не крутится, но отклик остаётся: окна и подсказки проявляются,
+   поиск и загрузка мягко мигают, цвета ступеней меняются как обычно. */
+.page--still .sheet[open] {
+  animation: fade-in 0.15s ease-out;
+}
+
+.page--still .toast {
+  transform: translate(-50%, 0);
+  transition: opacity 0.15s;
+}
+
+.page--still .icon--spin,
+.page--still .skeleton {
+  animation: soft-pulse 1.2s ease-in-out infinite alternate;
+}
+
+/* Скорость ступени и так написана цифрой рядом */
+.page--still .fan__rotor-icon {
+  animation: none;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes soft-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --dim: #c3cfdf;
+    --line: #74839c;
+    --off: #a9b7cb;
+    --stale: #a9b7cb;
+  }
+
+  /* Стрелка списка — цвета --dim, а в картинку переменную не передать */
+  .input--select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c3cfdf' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+}
+
+/* Высокая контрастность Windows убирает фон, а ступени и точки связи нарисованы именно им */
+@media (forced-colors: active) {
+  .stages__bar,
+  .fan__mode,
+  .ride-screen__button,
+  .device__status,
+  .links__item,
+  .signal__bar {
+    forced-color-adjust: none;
+  }
+
+  /* Своих цветов у них нет, а кольцо фокуса должно быть цвета системы */
+  .stages__bar:focus-visible,
+  .fan__mode:focus-visible,
+  .ride-screen__button:focus-visible,
+  .links:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .sheet,
+  .button,
+  .icon-button {
+    border: 1px solid;
+  }
+
+  /* Фон система убирает, а заглушка нарисована именно им */
+  .skeleton {
+    border: 1px dashed;
+  }
+}

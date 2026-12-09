@@ -1,0 +1,7 @@
+{
+  "name": "TrainerProtocol",
+  "version": "1.0.0",
+  "description": "Разбор данных FTMS Indoor Bike и Heart Rate, коды и память команд станку. Чистый C++, без Arduino — тестируется на компьютере.",
+  "frameworks": "*",
+  "platforms": "*"
+}

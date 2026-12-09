@@ -1,0 +1,245 @@
+/* ---------- Главный экран ---------- */
+
+/* Поток воздуха: холст под всем пультом */
+.air {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.remote {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 720px;
+  min-height: calc(100 * var(--vh) / var(--page-scale) - 28px - var(--banner-height));
+  margin: auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.topbar__spacer {
+  flex: 1;
+}
+
+/* Кто на связи: станок, пульсометр, телефон */
+.links {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+@media (hover: hover) {
+  .links:hover {
+    filter: var(--hover-lift);
+  }
+}
+
+.links:active {
+  filter: var(--press-lift);
+}
+
+.links__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 34px;
+  border-radius: 10px;
+  color: var(--dim);
+}
+
+/* Палец: вся кнопка «Устройства» — 44 px в высоту, как значки справа */
+@media (pointer: coarse) {
+  .links__item {
+    height: 36px;
+  }
+}
+
+.links__item::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--off);
+}
+
+.links__item--ok {
+  color: var(--text);
+}
+
+.links__item--ok::after {
+  background: var(--air);
+}
+
+.links__item--warn::after {
+  background: var(--watt);
+}
+
+.links__icon {
+  width: 19px;
+  height: 19px;
+}
+
+.ride {
+  margin: auto 0;
+}
+
+.offline-banner {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--watt);
+  font-size: 14px;
+}
+
+.ride__average {
+  min-height: 18px;
+  margin-left: 4px;
+  color: var(--dim);
+  font-size: 13px;
+}
+
+/* Мощности нет: почему и куда нажать. Янтарь — как у самих ватт и плашки обрыва */
+.ride__prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  margin: 6px 0 0 -4px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 13px;
+  background: var(--panel);
+  color: var(--watt);
+  font-weight: 600;
+  font-size: 14px;
+  text-align: left;
+}
+
+.ride__prompt-icon {
+  width: 20px;
+  height: 20px;
+}
+
+@media (hover: hover) {
+  .ride__prompt:hover {
+    filter: var(--hover-lift);
+  }
+}
+
+.ride__prompt:active {
+  filter: var(--press-lift);
+}
+
+@media (pointer: coarse) {
+  .ride__prompt {
+    min-height: 44px;
+  }
+}
+
+.power {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 0 0 4px;
+  padding-top: clamp(18px, 4vh, 40px);
+  color: var(--watt);
+}
+
+.power__value {
+  font: 700 clamp(96px, 34vw, 184px) / 0.82 var(--num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+}
+
+.power__unit {
+  padding-bottom: 0.5em;
+  font: 600 20px var(--num);
+}
+
+/* Три равные колонки; крупный системный шрифт переносит лишнее на новую строку */
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.metric {
+  --color: var(--text);
+  flex: 1 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: max-content;
+}
+
+.metric--heart {
+  --color: var(--heart);
+}
+
+.metric--cadence {
+  --color: var(--cadence);
+}
+
+.metric--speed {
+  --color: var(--speed);
+}
+
+.metric__value {
+  color: var(--color);
+  font: 700 clamp(40px, 12vw, 58px) / 1 var(--num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.metric--stale .metric__value {
+  color: var(--stale);
+}
+
+.metric__label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--dim);
+  font-size: 13px;
+}
+
+/* «пульс · смочите ремень»: в ширину колонки не лезет, переносится, а не раздвигает соседей */
+.metric__note {
+  width: 0;
+  min-width: 100%;
+  color: var(--watt);
+}
+
+.metric__icon {
+  width: 16px;
+  height: 16px;
+  color: var(--color);
+}
+
+/* Подписи не гасим: они должны читаться и без связи */
+.remote--offline .power,
+.remote--offline .metric__value {
+  opacity: 0.65;
+}
+
+.remote--offline .offline-banner {
+  display: flex;
+}

@@ -1,0 +1,55 @@
+# secrets.h в репозитории нет, поэтому прошивка собирается с образцом (управление по Wi-Fi выключено).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.platformio
+            ~/.cache/pip
+          key: pio-${{ hashFiles('platformio.ini') }}
+      - name: Версия в config.h совпадает с верхней записью CHANGELOG.md
+        run: |
+          code=$(sed -n 's/.*kFirmwareVersion = "\([^"]*\)".*/\1/p' include/config.h)
+          log=$(sed -n '/^## /{s/^## \([0-9][0-9.]*\).*/\1/p;q;}' CHANGELOG.md)
+          echo "config.h: $code, CHANGELOG.md: $log"
+          test -n "$code" && test "$code" = "$log"
+      - name: Синтаксис скриптов
+        run: |
+          python -m py_compile scripts/*.py tools/ble/*.py
+      - name: Типы и стиль кода пульта
+        working-directory: ui
+        run: |
+          npm ci
+          npm run check
+      - name: Демо пульта собирается, а в страницу для платы не попала придуманная плата
+        working-directory: ui
+        run: |
+          npm run build:demo
+          npm run build
+          ! grep -q "Это проверка: плата отказала" dist/index.html
+      # Та же версия, на которой прошивка собирается дома
+      - run: pip install platformio==6.2.0
+      - name: Тесты логики (на компьютере)
+        run: pio test -e native
+      - name: Сборка прошивки ESP32-S3
+        run: pio run -e s3

@@ -1,0 +1,143 @@
+/* ---------- Окна ---------- */
+
+.sheet {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  max-width: 680px;
+  max-height: calc(90 * var(--vh) / var(--page-scale));
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  background: var(--panel);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.sheet[open] {
+  display: flex;
+  animation: sheet-up 0.2s ease-out;
+}
+
+.sheet::backdrop {
+  background: var(--backdrop);
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(40px);
+  }
+}
+
+@media (min-width: 760px) {
+  .sheet {
+    margin: auto;
+    border-radius: 24px;
+  }
+}
+
+.sheet__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 16px 10px;
+}
+
+.sheet__title {
+  flex: 1;
+  margin: 0;
+  border-radius: 6px;
+  font: 700 20px var(--num);
+}
+
+/* Фокус сюда пришёл не от открытия окна, а например с пропавшей кнопки: его надо видеть */
+.sheet__title:focus {
+  outline: 2px solid var(--air);
+  outline-offset: 4px;
+}
+
+/* Фокус сюда ставит открытие окна, это не кнопка */
+.sheet__title--opening:focus {
+  outline: none;
+}
+
+/* Кнопка в шапке рядом с крестиком — его высоты */
+.sheet__action {
+  height: 38px;
+}
+
+@media (pointer: coarse) {
+  .sheet__action {
+    height: 44px;
+  }
+}
+
+/* Обёртка над прокруткой и подвалом */
+.sheet__content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sheet__body {
+  padding: 4px 16px 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.sheet__foot {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+
+/* Над полями: в них не то, что лежит в плате */
+.sheet__notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 4px 0 8px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--raise);
+}
+
+.sheet__notice-text {
+  flex: 1 1 16em;
+  margin: 0;
+  color: var(--watt);
+  font-size: 14px;
+}
+
+.sheet__notice .button {
+  background: var(--panel);
+}
+
+.sheet__subtitle {
+  margin: 18px 0 8px;
+  color: var(--dim);
+  font: 600 13px system-ui;
+}
+
+.sheet__subtitle--first {
+  margin-top: 4px;
+}
+
+/* Окно открыто, а плата не отвечает */
+.sheet__warning {
+  margin: 0 0 10px;
+  color: var(--watt);
+  font-size: 14px;
+}
+
+/* Настройки не загрузились: на месте кнопки «Сохранить» */
+.sheet__error {
+  flex: 1;
+  align-self: center;
+  margin: 0;
+  color: var(--heart);
+  font-size: 14px;
+}

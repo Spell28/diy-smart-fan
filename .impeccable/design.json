@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T06:49:40.311622+00:00",
+  "title": "Design System: Умный вентилятор — пульт",
+  "extensions": {
+    "colorMeta": {
+      "night": {
+        "role": "neutral",
+        "displayName": "Ночь",
+        "canonical": "#121a26",
+        "tonalRamp": [
+          "#1d2430",
+          "#2e3c51",
+          "#3e5475",
+          "#4c6b9a",
+          "#6584b3",
+          "#91a6c4",
+          "#bfc9d9",
+          "#e9ecf1"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Панель",
+        "canonical": "#1a2433",
+        "tonalRamp": [
+          "#1e252f",
+          "#303d50",
+          "#405472",
+          "#4f6c96",
+          "#6985b0",
+          "#94a6c2",
+          "#c0cad8",
+          "#eaecf1"
+        ]
+      },
+      "raise": {
+        "role": "neutral",
+        "displayName": "Приподнятый",
+        "canonical": "#223047",
+        "tonalRamp": [
+          "#1d242f",
+          "#2e3c51",
+          "#3e5374",
+          "#4c6999",
+          "#6683b3",
+          "#92a5c4",
+          "#bfc9d9",
+          "#e9ecf1"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Линия",
+        "canonical": "#2c3b52",
+        "tonalRamp": [
+          "#1e252e",
+          "#313d4f",
+          "#425471",
+          "#526c94",
+          "#6b85ad",
+          "#95a6c0",
+          "#c1cad7",
+          "#eaecf0"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Текст",
+        "canonical": "#e8eef6",
+        "tonalRamp": [
+          "#1b2532",
+          "#2a3d55",
+          "#37547b",
+          "#436ca3",
+          "#5c85bc",
+          "#8ca6ca",
+          "#bccadc",
+          "#e8ecf2"
+        ]
+      },
+      "dim": {
+        "role": "neutral",
+        "displayName": "Приглушённый",
+        "canonical": "#8f9eb5",
+        "tonalRamp": [
+          "#21252c",
+          "#363e4a",
+          "#495669",
+          "#5c6e89",
+          "#7688a3",
+          "#9ca8b9",
+          "#c4cad4",
+          "#ebedef"
+        ]
+      },
+      "off": {
+        "role": "neutral",
+        "displayName": "Выключенный",
+        "canonical": "#74839c",
+        "tonalRamp": [
+          "#22252b",
+          "#373e48",
+          "#4c5666",
+          "#606e85",
+          "#7a889f",
+          "#9fa8b7",
+          "#c6cad2",
+          "#ebedef"
+        ]
+      },
+      "mint-wind": {
+        "role": "primary",
+        "displayName": "Мятный ветер",
+        "canonical": "#6fe3d6",
+        "tonalRamp": [
+          "#153834",
+          "#1e615a",
+          "#258d82",
+          "#29bdac",
+          "#42d6c6",
+          "#7bdbd0",
+          "#b3e5df",
+          "#e6f5f3"
+        ]
+      },
+      "on-mint": {
+        "role": "primary",
+        "displayName": "Глубокий мятный",
+        "canonical": "#0d2a2a",
+        "tonalRamp": [
+          "#183434",
+          "#265a5a",
+          "#318282",
+          "#39adad",
+          "#52c6c6",
+          "#85d0d0",
+          "#b8e0e0",
+          "#e7f3f3"
+        ]
+      },
+      "watt-amber": {
+        "role": "secondary",
+        "displayName": "Янтарь ватт",
+        "canonical": "#ffb547",
+        "tonalRamp": [
+          "#402b0c",
+          "#71490e",
+          "#a6680c",
+          "#e08805",
+          "#faa21f",
+          "#f2b964",
+          "#f1d3a7",
+          "#f8efe2"
+        ]
+      },
+      "heart-coral": {
+        "role": "secondary",
+        "displayName": "Коралл пульса",
+        "canonical": "#ff6f7d",
+        "tonalRamp": [
+          "#400c11",
+          "#710e18",
+          "#a60c1b",
+          "#e0051a",
+          "#fa1f34",
+          "#f26471",
+          "#f1a7ae",
+          "#f8e2e4"
+        ]
+      },
+      "cadence-lilac": {
+        "role": "tertiary",
+        "displayName": "Сирень каденса",
+        "canonical": "#ab9cff",
+        "tonalRamp": [
+          "#140c40",
+          "#1d0e71",
+          "#230ca6",
+          "#2605e0",
+          "#401ffa",
+          "#7964f2",
+          "#b2a7f1",
+          "#e6e2f8"
+        ]
+      },
+      "speed-sky": {
+        "role": "tertiary",
+        "displayName": "Небо скорости",
+        "canonical": "#7cc4ff",
+        "tonalRamp": [
+          "#0c2940",
+          "#0e4571",
+          "#0c61a6",
+          "#057ee0",
+          "#1f97fa",
+          "#64b2f2",
+          "#a7d0f1",
+          "#e2eef8"
+        ]
+      },
+      "log-text": {
+        "role": "neutral",
+        "displayName": "Строка журнала",
+        "canonical": "#c4cfdd",
+        "tonalRamp": [
+          "#1f252d",
+          "#323e4d",
+          "#44576e",
+          "#556f90",
+          "#6f89aa",
+          "#98a9be",
+          "#c2cbd6",
+          "#eaedf0"
+        ]
+      },
+      "log-time": {
+        "role": "neutral",
+        "displayName": "Время журнала",
+        "canonical": "#76869e",
+        "tonalRamp": [
+          "#22252b",
+          "#373e48",
+          "#4c5766",
+          "#606f85",
+          "#7a899f",
+          "#9fa8b7",
+          "#c6cbd2",
+          "#ebedef"
+        ]
+      },
+      "skeleton-shine": {
+        "role": "neutral",
+        "displayName": "Блик заглушки",
+        "canonical": "#3a4b66",
+        "tonalRamp": [
+          "#1e252e",
+          "#313d4f",
+          "#425471",
+          "#526c94",
+          "#6b85ad",
+          "#95a6c0",
+          "#c1cad7",
+          "#eaecf0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "power": {
+        "displayName": "Мощность",
+        "purpose": "Одно главное число экрана."
+      },
+      "metric": {
+        "displayName": "Метрика",
+        "purpose": "Пульс, каденс, скорость."
+      },
+      "stage": {
+        "displayName": "Ступень",
+        "purpose": "«Ступень 7» в панели вентилятора."
+      },
+      "title": {
+        "displayName": "Заголовок окна",
+        "purpose": "Настройки, Устройства, Система."
+      },
+      "body": {
+        "displayName": "Текст",
+        "purpose": "Подписи полей и строк."
+      },
+      "label": {
+        "displayName": "Подпись",
+        "purpose": "Пояснения, время журнала."
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating-hint",
+        "value": "0 8px 24px rgba(6, 11, 20, 0.55)",
+        "purpose": "Пояснение «i», висит над строками."
+      }
+    ],
+    "motion": [
+      {
+        "name": "sheet-up",
+        "value": "translateY(40px) → 0, 0.2s ease-out",
+        "purpose": "Окно выезжает снизу; при «меньше движения» — проявление 0.15s."
+      },
+      {
+        "name": "skeleton-shine",
+        "value": "блик 1.4s ease-in-out",
+        "purpose": "Заглушка загрузки; при «меньше движения» — мягкое мигание 1.2s."
+      },
+      {
+        "name": "relay-pending",
+        "value": "пунктирная рамка внутри кнопки (::after, не outline)",
+        "purpose": "Выбор показан, плата ещё переключает реле. Не outline: кольцо фокуса остаётся видно."
+      },
+      {
+        "name": "hover-lift",
+        "value": "filter: brightness(1.15) под мышью, brightness(1.3) при нажатии",
+        "purpose": "Отклик кнопок, ступеней и значков связи; наведение — только при (hover: hover)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "max-width: 359px"
+      },
+      {
+        "name": "landscape-phone",
+        "value": "max-height: 499px and min-aspect-ratio: 5/4"
+      },
+      {
+        "name": "tablet-portrait",
+        "value": "min-width: 600px and min-height: 700px"
+      },
+      {
+        "name": "wide",
+        "value": "min-width: 900px and min-height: 500px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Главная кнопка",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "«Сохранить», «Загрузить»: одна на окно, во всю ширину подвала.",
+      "html": "<button class=\"ds-btn-primary\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"/></svg> Сохранить</button>",
+      "css": ":host{--bg:#121a26;--panel:#1a2433;--raise:#223047;--line:#2c3b52;--text:#e8eef6;--dim:#8f9eb5;--off:#74839c;--air:#6fe3d6;--on-air:#0d2a2a;--num:ui-rounded,'SF Pro Rounded',Nunito,system-ui,sans-serif}.ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 16px;border:0;border-radius:13px;background:var(--air);color:var(--on-air);font:600 15px system-ui;cursor:pointer}.ds-btn-primary:focus-visible{outline:2px solid var(--air);outline-offset:2px}.ds-btn-primary:disabled{opacity:.5}"
+    },
+    {
+      "name": "Обычная и маленькая кнопка",
+      "kind": "button",
+      "refersTo": "button-small",
+      "description": "Действия в окнах: «Обновить», «Открыть», значки переподключения.",
+      "html": "<button class=\"ds-btn\">Повторить</button> <button class=\"ds-btn ds-btn--small\">Открыть</button>",
+      "css": ":host{--bg:#121a26;--panel:#1a2433;--raise:#223047;--line:#2c3b52;--text:#e8eef6;--dim:#8f9eb5;--off:#74839c;--air:#6fe3d6;--on-air:#0d2a2a;--num:ui-rounded,'SF Pro Rounded',Nunito,system-ui,sans-serif}.ds-btn{height:44px;padding:0 16px;border:0;border-radius:13px;background:var(--raise);color:var(--text);font:600 15px system-ui;cursor:pointer}.ds-btn--small{height:34px;padding:0 11px;border-radius:10px;font-size:14px}.ds-btn:hover{filter:brightness(1.15)}.ds-btn:focus-visible{outline:2px solid var(--air);outline-offset:2px}"
+    },
+    {
+      "name": "Режим вентилятора",
+      "kind": "custom",
+      "refersTo": "mode-active",
+      "description": "−, Авто, +, Выкл. Выбранный — мятный; пунктир внутри — плата ещё не подтвердила. Фокус — светлое кольцо с зазором 4 px: мятным уже отмечен выбор.",
+      "html": "<div class=\"ds-modes\"><button class=\"ds-mode\">−</button><button class=\"ds-mode ds-mode--on ds-mode--pending\">Авто +1</button><button class=\"ds-mode\">+</button><button class=\"ds-mode\">Выкл</button></div>",
+      "css": ":host{--bg:#121a26;--panel:#1a2433;--raise:#223047;--line:#2c3b52;--text:#e8eef6;--dim:#8f9eb5;--off:#74839c;--air:#6fe3d6;--on-air:#0d2a2a;--num:ui-rounded,'SF Pro Rounded',Nunito,system-ui,sans-serif}.ds-modes{display:grid;grid-template-columns:52px 1fr 52px 1fr;gap:8px;padding:12px;background:var(--panel);border-radius:16px}.ds-mode{height:44px;border:0;border-radius:13px;background:var(--raise);color:var(--dim);font:600 15px system-ui}.ds-mode--on{background:var(--air);color:var(--on-air)}.ds-mode{position:relative}.ds-mode--pending::after{content:'';position:absolute;inset:3px;border:2px dashed var(--on-air);border-radius:7px}.ds-mode:focus-visible{outline:2px solid var(--text);outline-offset:4px}"
+    },
+    {
+      "name": "Ступени 1–8",
+      "kind": "custom",
+      "refersTo": "stage-bar",
+      "description": "Полоски растущей высоты; горящие — мятный градиент, текущая — обводка.",
+      "html": "<div class=\"ds-stages\"><button class=\"ds-bar ds-bar--lit\" style=\"height:42%\">1</button><button class=\"ds-bar ds-bar--lit\" style=\"height:50%\">2</button><button class=\"ds-bar ds-bar--lit\" style=\"height:58%\">3</button><button class=\"ds-bar ds-bar--lit\" style=\"height:66%\">4</button><span></span><button class=\"ds-bar ds-bar--lit ds-bar--now\" style=\"height:74%\">5</button><button class=\"ds-bar\" style=\"height:82%\">6</button><button class=\"ds-bar\" style=\"height:90%\">7</button><button class=\"ds-bar\" style=\"height:98%\">8</button></div>",
+      "css": ":host{--bg:#121a26;--panel:#1a2433;--raise:#223047;--line:#2c3b52;--text:#e8eef6;--dim:#8f9eb5;--off:#74839c;--air:#6fe3d6;--on-air:#0d2a2a;--num:ui-rounded,'SF Pro Rounded',Nunito,system-ui,sans-serif}.ds-stages{display:grid;grid-template-columns:repeat(4,1fr) 8px repeat(4,1fr);align-items:end;gap:5px;height:94px;padding:12px;background:var(--panel)}.ds-bar{border:0;border-radius:9px;background:var(--raise);color:var(--dim);font:600 13px var(--num);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}.ds-bar--lit{background:linear-gradient(to top,rgba(111,227,214,.45),rgba(111,227,214,.22));color:#fff}.ds-bar--now{box-shadow:inset 0 0 0 2px var(--air)}"
+    },
+    {
+      "name": "Поле настройки",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Число справа от подписи; на узком экране уходит под неё.",
+      "html": "<label class=\"ds-field\"><span>Слабее через<small>секунды</small></span><input class=\"ds-input\" type=\"number\" value=\"60\"></label>",
+      "css": ":host{--bg:#121a26;--panel:#1a2433;--raise:#223047;--line:#2c3b52;--text:#e8eef6;--dim:#8f9eb5;--off:#74839c;--air:#6fe3d6;--on-air:#0d2a2a;--num:ui-rounded,'SF Pro Rounded',Nunito,system-ui,sans-serif}.ds-field{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:9px 16px;background:var(--panel);color:var(--text);font:15px/1.4 system-ui;border-bottom:1px solid var(--line)}.ds-field span{flex:1 1 10em}.ds-field small{display:block;color:var(--dim);font-size:12px}.ds-input{width:86px;height:40px;padding:0 10px;border:1px solid var(--off);border-radius:11px;background:var(--bg);color:var(--text);font:600 16px var(--num);text-align:right}.ds-input:focus{outline:2px solid var(--air);border-color:transparent}"
+    },
+    {
+      "name": "Устройство",
+      "kind": "card",
+      "refersTo": "",
+      "description": "Строка своего станка или пульсометра: имя, состояние, точка связи, действия.",
+      "html": "<div class=\"ds-device\"><b>Think X222-0001<small>на связи</small></b><i class=\"ds-dot\"></i></div>",
+      "css": ":host{--bg:#121a26;--panel:#1a2433;--raise:#223047;--line:#2c3b52;--text:#e8eef6;--dim:#8f9eb5;--off:#74839c;--air:#6fe3d6;--on-air:#0d2a2a;--num:ui-rounded,'SF Pro Rounded',Nunito,system-ui,sans-serif}.ds-device{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--raise);color:var(--text);font:15px system-ui}.ds-device b{flex:1}.ds-device small{display:block;color:var(--dim);font-size:12px;font-weight:400}.ds-dot{width:9px;height:9px;border-radius:50%;background:var(--air)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Приборная панель в темноте",
+    "overview": "Пульт смотрят с руля, на ходу, часто в полутёмной комнате с телевизором. Поэтому он устроен как приборная доска ночью: тёмный фон без оттенков, главные цифры крупные и яркие, всё второстепенное уходит в приглушённый серо-голубой. Характер спокойный и точный: ничего не мигает ради эффекта, цвет появляется только там, где он что-то значит.\n\nКаждое число имеет свой постоянный цвет, и по цвету его узнают раньше, чем прочитают: ватты янтарные, пульс коралловый, каденс сиреневый, скорость небесная. Мятный ветер — единственный акцент управления: им отмечено то, что выбрано, и то, что дует. Фон за цифрами — живой поток воздуха на canvas; его густота и скорость повторяют ступень и мощность.\n\nПлотность — как у приборов: крупно главное, мелко подписи, кнопки не меньше пальца. Окна (настройки, устройства, система) выезжают снизу листом, их содержимое по высоте известно заранее, поэтому при загрузке ничего не прыгает.",
+    "keyCharacteristics": [
+      "Тёмная тема без светлого варианта: выбрана по месту использования, а не по моде.",
+      "Цифры — скруглённый шрифт системы, табличные, без засечек.",
+      "Один акцент управления — мятный; у каждой метрики свой цвет.",
+      "Нажатое видно сразу, плата догоняет.",
+      "Глубина — светлее слой, а не тень."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Мятный — единственный цвет управления. Если элемент можно нажать и он выбран, он мятный; ничего другого мятным не красится.",
+        "section": "colors"
+      },
+      {
+        "name": "The Color Is Meaning Rule",
+        "body": "Цвет метрики закреплён за ней. Янтарь — всегда ватты, коралл — всегда пульс или беда. Новая метрика получает свой цвет, а не берёт чужой.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numbers Rule",
+        "body": "Все меняющиеся числа — с `font-variant-numeric: tabular-nums`, чтобы цифры не прыгали по ширине каждую секунду.",
+        "section": "typography"
+      },
+      {
+        "name": "The Thumb Rule",
+        "body": "Всё, что нажимают на ходу, — внизу экрана и не меньше 44 px. На сенсорных экранах это касается и кнопок в окнах.",
+        "section": "layout"
+      },
+      {
+        "name": "The No-Jump Rule",
+        "body": "Пока данных нет, на их месте заглушка того же размера. Окно открывается сразу нужной высоты.",
+        "section": "layout"
+      },
+      {
+        "name": "The Layer Not Shadow Rule",
+        "body": "Новый уровень — светлее фон, а не тень. Тень только у того, что накрывает соседей.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** красить мятным только выбранное и дующее (The One Accent Rule).",
+      "**Do** держать за метрикой её цвет: ватты янтарные, пульс коралловый.",
+      "**Do** показывать нажатое сразу и возвращать, если плата отказала, с подсказкой почему.",
+      "**Do** ставить заглушку того же размера, пока данных нет.",
+      "**Do** делать нажимаемое на сенсорном экране не меньше 44 px.",
+      "**Do** при «меньше движения» заменять движение проявлением и мягким миганием, а не выключать отклик."
+    ],
+    "donts": [
+      "**Don't** добавлять светлую тему или второй акцент ради разнообразия.",
+      "**Don't** грузить внешние шрифты и картинки: пульт отдаёт плата, страница одна и меньше 100 КБ.",
+      "**Don't** давать тени плоским слоям — только светлее фон.",
+      "**Don't** показывать прочерк там, где данные ещё грузятся: прочерк значит «данных нет»."
+    ]
+  }
+}

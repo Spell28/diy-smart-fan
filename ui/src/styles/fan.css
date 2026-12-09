@@ -1,0 +1,173 @@
+/* ---------- Вентилятор: ротор, режимы, ступени ---------- */
+
+.fan {
+  --control-bg: var(--panel);
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.fan__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.fan__rotor {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  color: var(--air);
+}
+
+.fan__rotor-icon {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  animation: spin var(--spin, 0s) linear infinite;
+  animation-play-state: var(--run, paused);
+}
+
+.fan__stage {
+  white-space: nowrap; /* перенос сдвинул бы кнопки под пальцем */
+  font: 700 34px/1 var(--num);
+}
+
+.fan__reason {
+  margin: 3px 0 0;
+  color: var(--dim);
+  font-size: 13px;
+}
+
+/* Выбор уже на экране, а плата ещё переключает реле */
+.fan__reason--pending {
+  color: var(--air);
+}
+
+.fan__modes {
+  display: grid;
+  /* minmax: «Авто +1» длиннее, чем «Авто», а кнопки не должны сдвигаться под пальцем */
+  grid-template-columns: 52px minmax(0, 1fr) 52px minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.fan__mode {
+  position: relative; /* от неё рамка «ещё в пути» */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 4px;
+  border-radius: 13px;
+  background: var(--control-bg);
+  color: var(--dim);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fan__mode--boost {
+  padding: 0;
+  color: var(--text);
+}
+
+.fan__mode--boost[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.fan__mode--active {
+  background: var(--air);
+  color: var(--on-air);
+}
+
+/* Рамка «ещё в пути» — внутри кнопки и не outline: кольцо фокуса должно оставаться видно */
+.fan__mode--pending::after,
+.stages__bar--pending::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 2px dashed var(--air);
+  border-radius: 7px;
+  pointer-events: none;
+}
+
+.fan__mode--active.fan__mode--pending::after,
+.stages__bar--manual.stages__bar--pending::after {
+  border-color: var(--on-air);
+}
+
+/* Мятным здесь уже отмечены выбор и текущая ступень: фокус — другим цветом и с зазором */
+.fan__mode:focus-visible,
+.stages__bar:focus-visible {
+  outline-color: var(--focus-on-air);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .fan__mode:not([aria-disabled="true"]):hover,
+  .stages__bar:hover {
+    filter: var(--hover-lift);
+  }
+}
+
+.fan__mode:not([aria-disabled="true"]):active,
+.stages__bar:active {
+  filter: var(--press-lift);
+}
+
+.fan__scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.stages {
+  --stages-height: 94px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 8px repeat(4, 1fr);
+  align-items: end;
+  gap: 5px;
+  height: var(--stages-height);
+}
+
+.stages__bar {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: var(--bar-height);
+  padding-bottom: 6px;
+  border-radius: 9px;
+  background: var(--control-bg);
+  color: var(--dim);
+  font: 600 13px var(--num);
+  transition: background 0.15s;
+}
+
+/* Нажимается вся колонка, а не только видимая часть полоски */
+.stages__bar::before {
+  content: "";
+  position: absolute;
+  right: -2px;
+  bottom: 0;
+  left: -2px;
+  height: var(--stages-height);
+}
+
+.stages__bar--lit {
+  background: linear-gradient(to top, var(--lit-strong), var(--lit-soft));
+  color: var(--on-lit);
+}
+
+.stages__bar--current {
+  box-shadow: inset 0 0 0 2px var(--air);
+}
+
+.stages__bar--manual {
+  background: var(--air);
+  color: var(--on-air);
+}

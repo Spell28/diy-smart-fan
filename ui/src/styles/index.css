@@ -1,0 +1,15 @@
+/* Классы — по БЭМ: block, block__element, block--modifier.
+   Порядок важен: размеры экрана и доступность уточняют то, что выше. */
+@import "./base.css";
+@import "./blocks.css";
+@import "./main-screen.css";
+@import "./fan.css";
+@import "./sheet.css";
+@import "./settings.css";
+@import "./devices.css";
+@import "./system.css";
+@import "./demo.css";
+@import "./demo-banner.css";
+@import "./screen-sizes.css";
+@import "./big-screens.css";
+@import "./accessibility.css";
