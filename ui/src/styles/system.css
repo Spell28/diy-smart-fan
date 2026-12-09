@@ -148,3 +148,20 @@
   margin-top: 10px;
   accent-color: var(--air);
 }
+
+/* Автор и исходники — последней строкой окна, тише подписей */
+.credits {
+  margin: 20px 0 0;
+  color: var(--dim);
+  font-size: 12px;
+  text-align: center;
+}
+
+.credits__link {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.credits__link:hover {
+  color: var(--text);
+}

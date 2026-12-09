@@ -4,6 +4,7 @@ import {boardApi} from '../board/boardApi';
 import {usePolledData} from '../hooks/usePolledData';
 import {createLatestRequest} from '../lib/latestRequest';
 import {useNotifications} from '../notifications/notificationsContext';
+import {Credits} from './Credits';
 import {FirmwareSection} from './FirmwareSection';
 import {Journal} from './Journal';
 import {Sheet} from './Sheet';
@@ -85,6 +86,7 @@ export const SystemSheet = memo(function SystemSheet({
           onUpload={upload}
           onRestart={onClose}
         />
+        <Credits />
       </div>
     </Sheet>
   );
